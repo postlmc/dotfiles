@@ -38,8 +38,8 @@ linux)
     # SSH agent management (macOS hosts use 1Password SSH agent instead)
     command -v ssh-agent >/dev/null 2>&1 && ln -sf ../available/ssh-agent.sh 12-ssh-agent
 
-    # Font activation (macOS's font system didn't accept devbox-delivered fonts, see
-    # DECISIONS.md; macOS keeps the Brewfile.tmpl cask instead)
+    # Font activation (macOS's font system didn't accept devbox-delivered fonts, see 9306e0f and
+    # 30246b2; macOS keeps the Brewfile.tmpl cask instead)
     command -v devbox >/dev/null 2>&1 && ln -sf ../available/fonts.sh 24-fonts
     ;;
 esac

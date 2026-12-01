@@ -108,7 +108,7 @@
 {{- if eq .chezmoi.os "linux" -}}
 {{- /* The devbox-built Fira Code Nerd Font didn't register with macOS's font system even as a
        plain non-symlinked file with a completely independent set of bytes — root cause
-       undetermined, see DECISIONS.md. macOS keeps the Brewfile.tmpl cask instead. */ -}}
+       undetermined, see 9306e0f and 30246b2. macOS keeps the Brewfile.tmpl cask instead. */ -}}
 {{- $pkgs = append $pkgs "nerd-fonts.fira-code@latest" -}}
 {{- end -}}
 {{- if dig "development" "rust" false . -}}

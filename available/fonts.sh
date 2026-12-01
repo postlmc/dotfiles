@@ -11,7 +11,7 @@
 # test found the devbox-built Fira Code Nerd Font didn't register with macOS's font system even
 # as a plain non-symlinked file with a completely independent set of bytes (a fresh Homebrew
 # reinstall, confirmed by sha256 mismatch, worked immediately) — root cause undetermined, see
-# DECISIONS.md. macOS keeps the Brewfile.tmpl cask instead.
+# 9306e0f and 30246b2. macOS keeps the Brewfile.tmpl cask instead.
 
 [ -z "${ACTIVE_AGENT}" ] || return
 [[ "$OSTYPE" == linux* ]] || return
