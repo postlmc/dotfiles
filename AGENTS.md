@@ -219,9 +219,9 @@ Claude Code only; there is no Copilot copy.
 ## Markdown formatting
 
 This repo ships the Markdown tooling the global markdown rule relies on: `md-format`,
-`md-format-hook` (the after-edit hook for Claude Code, OpenCode, Cursor, and Copilot), and
-`md-precommit`. This repo's own `.git/hooks/pre-commit` (a symlink to `md-precommit`, installed per
-clone) refuses a commit whose staged Markdown isn't formatted or lint-clean.
+`md-format-hook` (the after-edit hook for Claude Code, Cursor, and Copilot), and `md-precommit`.
+This repo's own `.git/hooks/pre-commit` (a symlink to `md-precommit`, installed per clone) refuses a
+commit whose staged Markdown isn't formatted or lint-clean.
 [docs/AI-Tools.md](docs/AI-Tools.md#markdown-formatting) maps every piece.
 
 - If a commit is refused, run `md-format <file>`, fix what markdownlint still reports, and re-stage.

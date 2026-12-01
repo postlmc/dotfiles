@@ -116,7 +116,7 @@ contexts:
 
 - **Shared features**: Both shells source all `enabled/??-*` modules, set up PATH (including GNU
   utilities on macOS), and handle Homebrew integration consistently
-- **Agent detection**: When `ACTIVE_AGENT` is set (by Claude Code, GitHub Copilot, and OpenCode; see
+- **Agent detection**: When `ACTIVE_AGENT` is set (by Claude Code and GitHub Copilot; see
   [docs/AI-Tools.md](docs/AI-Tools.md)), both shells skip expensive interactive features:
     - No completions (bash-completion, kubectl, kubelogin, etc.)
     - No plugins (zsh-autosuggestions, zsh-syntax-highlighting, fzf)

@@ -75,17 +75,14 @@ Rules** by pasting `~/.claude/rules/general-behavior.md`.
 
 ## OpenCode
 
-| Target                                       | Source                                             | Notes                                                    |
-|----------------------------------------------|----------------------------------------------------|----------------------------------------------------------|
-| `~/.config/opencode/AGENTS.md`               | `.rulesync/rules/AGENTS.md`                        | Generated root rule, with an index of the rules          |
-| `~/.config/opencode/memories/*.md`           | `.rulesync/rules/*.md`                             | Generated                                                |
-| `~/.config/opencode/opencode.jsonc`          | `.rulesync/rules/*.md`                             | rulesync writes `instructions`; other keys survive       |
-| `~/.config/opencode/commands/git-commit.md`  | `.rulesync/commands/git-commit.md`                 | Generated                                                |
-| `~/.config/opencode/skills/*/`               | `home/dot_claude/skills/*/`                        | Generated                                                |
-| `~/.config/opencode/plugins/active-agent.ts` | `home/dot_config/opencode/plugins/active-agent.ts` | Sets `ACTIVE_AGENT`, `PAGER`, `GIT_PAGER`                |
-| `~/.config/opencode/plugins/rtk.ts`          | `home/dot_config/opencode/plugins/rtk.ts.tmpl`     | Deployed only when `rtk` is on `PATH`                    |
-| `~/.config/opencode/plugins/md-format.ts`    | `home/dot_config/opencode/plugins/md-format.ts`    | md-format hook; appends lint problems to the tool result |
-| `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`      | `available/opencode.sh`                            | Shell module, enabled when `opencode` is installed       |
+| Target                                      | Source                             | Notes                                              |
+|---------------------------------------------|------------------------------------|----------------------------------------------------|
+| `~/.config/opencode/AGENTS.md`              | `.rulesync/rules/AGENTS.md`        | Generated root rule, with an index of the rules    |
+| `~/.config/opencode/memories/*.md`          | `.rulesync/rules/*.md`             | Generated                                          |
+| `~/.config/opencode/opencode.jsonc`         | `.rulesync/rules/*.md`             | rulesync writes `instructions`; other keys survive |
+| `~/.config/opencode/commands/git-commit.md` | `.rulesync/commands/git-commit.md` | Generated                                          |
+| `~/.config/opencode/skills/*/`              | `home/dot_claude/skills/*/`        | Generated                                          |
+| `OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1`     | `available/opencode.sh`            | Shell module, enabled when `opencode` is installed |
 
 OpenCode is installed through devbox global on every host, pinned to a nixpkgs-unstable commit
 because herdr needs 1.18.29 or newer and devbox's package index stopped at 1.18.21. See
@@ -93,9 +90,6 @@ because herdr needs 1.18.29 or newer and devbox's package index stopped at 1.18.
 
 - **Instructions list**: rulesync replaces the whole `instructions` array in `opencode.jsonc` on
   every run, so add instruction files through `.rulesync/rules/`, not by editing that array.
-- **Pager variables**: `opencode run` shells do not read `.zshrc` and inherit the launching
-  terminal's pager, so the plugin sets `PAGER` and `GIT_PAGER` itself instead of relying on the
-  agent branch of `.zshrc`.
 - **Skills**: OpenCode also loads skills from `~/.claude/skills/`, including claude.ai-synced skills
   that need Claude-only tools. The shell module turns that off. Skills in `~/.agents/skills/` still
   load, so install third-party skills there (or with `--agent opencode`) to keep them visible.
@@ -148,7 +142,7 @@ completions, prompt, or pager.
 |-------------|------------------------------------|
 | Claude Code | `env` in `~/.claude/settings.json` |
 | Copilot     | VS Code terminal profile           |
-| OpenCode    | `plugins/active-agent.ts`          |
+| OpenCode    | Not set by this repo               |
 | Cursor      | Not set by this repo               |
 
 ## Markdown Formatting
@@ -179,7 +173,7 @@ Three scripts in `home/dot_local/bin/` deploy to `~/.local/bin/`:
 | Tool        | Hook                                                                                | Lint problems reach the model through          |
 |-------------|-------------------------------------------------------------------------------------|------------------------------------------------|
 | Claude Code | `PostToolUse`, matcher `Write\|Edit\|MultiEdit`                                     | Exit 2 and stderr                              |
-| OpenCode    | `plugins/md-format.ts`                                                              | Text appended to the edit tool's result        |
+| OpenCode    | None                                                                                | Nothing; this repo installs no OpenCode hook   |
 | Cursor      | `afterFileEdit` in `~/.cursor/hooks.json`                                           | Nothing; Cursor's after-edit hook cannot reply |
 | Copilot CLI | `PostToolUse`, matcher `edit\|create\|apply_patch`                                  | `additionalContext` JSON on stdout             |
 | VS Code     | The same `~/.copilot/hooks` file; matchers are ignored, so it runs after every tool | Exit 2 and stderr                              |
