@@ -51,17 +51,13 @@ Work happens on short-lived branches, never directly on `main`:
 - Fast-forward into `main`, push immediately, delete the branch. No long-lived per-platform branches
   — those accumulate drift and turn every sync into one large merge instead of many small ones.
 - `main` has a GitHub ruleset (`baseline`) that rejects force-pushes and deletion, so a pushed
-  commit can't be taken back with a reset. Check a change before pushing it. Undoing one means Scott
-  lifts the ruleset; don't add a revert commit instead.
+  commit can't be taken back with a reset. Undoing one means the user lifts the ruleset; don't add a
+  revert commit instead.
 - If a rebase or merge ever produces a real conflict (not a clean fast-forward), stop and surface it
-  to Scott rather than resolving it solo.
+  to the user rather than resolving it solo.
 
 `HANDOFF*.md` (gitignored globally, not just in this repo) is the informal channel for one instance
 to leave the other a note without committing it.
-
-When messaging the other instance over Remote Control, check `ListAgents` first to confirm it's
-actually listed. It's a live bridge, not a mailbox — a message to a name that isn't currently
-connected has nowhere to land and nothing waits for it to reconnect.
 
 ## Modular shell configuration
 
@@ -222,17 +218,14 @@ Claude Code only; there is no Copilot copy.
 
 ## Markdown formatting
 
-Line filling and table alignment are done by `md-format`, not by hand. After-edit hooks in Claude
-Code, OpenCode, Cursor, and Copilot run it on every Markdown file an agent edits, and this repo's
-`.git/hooks/pre-commit` (a symlink to `md-precommit`, installed per clone) refuses a commit whose
-staged Markdown isn't formatted or lint-clean.
+This repo ships the Markdown tooling the global markdown rule relies on: `md-format`,
+`md-format-hook` (the after-edit hook for Claude Code, OpenCode, Cursor, and Copilot), and
+`md-precommit`. This repo's own `.git/hooks/pre-commit` (a symlink to `md-precommit`, installed per
+clone) refuses a commit whose staged Markdown isn't formatted or lint-clean.
 [docs/AI-Tools.md](docs/AI-Tools.md#markdown-formatting) maps every piece.
 
 - If a commit is refused, run `md-format <file>`, fix what markdownlint still reports, and re-stage.
   Never bypass the hook with `--no-verify`.
-- A passing `markdownlint-cli2` does not prove a line is filled correctly. MD013 runs in `stern`
-  mode, so it flags a line that runs past 100 where it could have broken, but nothing in
-  markdownlint flags a line that stops short. `md-format --check` is the authority on wrapping.
 - The hooks are wired per tool on purpose. Don't move them into `.rulesync/hooks.jsonc`: in global
   mode rulesync replaces the whole `hooks` block in `~/.claude/settings.json`, which would remove
   the rtk and other hooks there.

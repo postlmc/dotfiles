@@ -6,6 +6,16 @@ alwaysApply: false
 
 # Markdown Formatting
 
+## Tooling
+
+`md-format <file>` fills prose to 100 columns and aligns tables. After-edit hooks run it on every
+Markdown file an agent edits, so filling by hand is unnecessary. `md-format --check <file>` is the
+authority on wrapping: a clean markdownlint run does not prove a line is filled, because MD013 flags
+a line that runs long but nothing flags one that stops short.
+
+A directory tree with its own `.markdownlint-cli2.jsonc`, such as an Obsidian vault, sets its own
+line length and rules. Follow that config inside the tree.
+
 ## Line Length
 
 Filling to 100 columns is mandatory, not a stylistic preference -- treat stopping short the same way
@@ -44,8 +54,9 @@ markdownlint-cli2 --config "${HOME}/.markdownlint-cli2.jsonc" <file>
 ```
 
 This command is mandatory and not optional. Do not use any other linter, formatter, or invocation
-for Markdown. The tool and the config are fixed. Run it after writing or editing any `.md` file and
-resolve all reported errors before declaring the task complete.
+for Markdown. Inside a tree with its own `.markdownlint-cli2.jsonc`, pass that file to `--config`
+instead; otherwise the tool and the config are fixed. Run it after writing or editing any `.md` file
+and resolve all reported errors before declaring the task complete.
 
 ## Tables
 
@@ -60,8 +71,9 @@ Separator rows use compact dashes with no spaces. Example:
 | Cursor      | `home/dot_cursor/rules/` | `.mdc`    |
 ```
 
-To produce this formatting, run `align-tables <file>` after editing a table, then lint. It aligns
-every table in the file and leaves fenced code blocks untouched.
+`md-format` produces this formatting through `align-tables`, which aligns every table in the file
+and leaves fenced code blocks untouched. Run `align-tables <file>` directly in a tree with its own
+config, where `md-format`'s 100-column fill doesn't apply.
 
 ## Documentation Content
 

@@ -141,11 +141,11 @@ never run for a tool shell. What a tool shell actually gets is the PATH it **inh
 process (captured from whatever interactive shell launched `claude`, which did run `.zshrc`) plus
 the user-bin prepend in `dot_zshenv`.
 
-That inheritance is why `dot_zshenv` prepends `~/.local/bin` and `~/bin`: a devbox project entered
-via direnv recomputes PATH and silently drops earlier prepends, so tool shells there lost
-`~/.local/bin` until `.zshenv` started restoring it unconditionally. `dot_zshrc` still re-prepends
-the same dirs so they stay ahead of `path_helper`/devbox/brew reshuffles in interactive shells;
-`prepend_path` dedupes, so the two placements never double up.
+That inheritance is why `dot_zshenv` prepends `~/.local/bin`: a devbox project entered via direnv
+recomputes PATH and silently drops earlier prepends, so tool shells there lost `~/.local/bin` until
+`.zshenv` started restoring it unconditionally. `dot_zshrc` still re-prepends the same dirs so they
+stay ahead of `path_helper`/devbox/brew reshuffles in interactive shells; `prepend_path` dedupes, so
+the two placements never double up.
 
 devbox global and Homebrew are deliberately **not** ported into `dot_zshenv`. They reach agents by
 inheritance in every launch context that matters, and the alternatives are worse: running
