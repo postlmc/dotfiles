@@ -14,4 +14,7 @@ Library/**
 {{- if ne .chezmoi.os "linux" }}
 .config/glow
 .config/glow/**
+# Herdr.app replaced the herdr TUI on macOS; the app keeps its config in ~/.config/herdr-app.
+.config/herdr
+.config/herdr/**
 {{- end }}

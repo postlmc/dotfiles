@@ -98,7 +98,9 @@ because herdr needs 1.18.29 or newer and devbox's package index stopped at 1.18.
 ## herdr
 
 [herdr](https://herdr.dev/docs/) is a terminal multiplexer for coding agents. It comes from devbox
-global on every host, pinned to the same nixpkgs-unstable commit as OpenCode.
+global on Linux only, pinned to the same nixpkgs-unstable commit as OpenCode. On macOS the Herdr.app
+cask (`herdr-app`) replaced it, so `devbox.json.tmpl` skips herdr there and `.chezmoiignore` skips
+`~/.config/herdr`; the setup script then finds no herdr and does nothing.
 `home/.chezmoiscripts/run_onchange_after_herdr-setup.sh.tmpl` does the rest, and its hash inputs are
 the herdr and OpenCode versions and whether `claude` and `copilot` are present:
 
@@ -127,10 +129,10 @@ the herdr and OpenCode versions and whether `claude` and `copilot` are present:
   OpenCode servers afterward, or an old reporter can overwrite pane state.
 - **Skill**: written from the binary unedited, so it matches the installed release and keeps its
   `HERDR_ENV=1` guard. `npx skills add` is not used.
-- **Config**: `home/dot_config/herdr/config.toml` is a plain file that sets the `dracula` theme and
-  keeps `onboarding = false`. herdr also writes this file (onboarding, theme selection in Settings,
-  `herdr config reset-keys`), so keep wanted changes in the source or the next apply reverts them.
-  Run `herdr server reload-config` to load a change into a running server.
+- **Config**: `home/dot_config/herdr/config.toml.tmpl` is a plain file that sets the `dracula` theme
+  and keeps `onboarding = false`. herdr also writes this file (onboarding, theme selection in
+  Settings, `herdr config reset-keys`), so keep wanted changes in the source or the next apply
+  reverts them. Run `herdr server reload-config` to load a change into a running server.
 - **tmux**: no shell file here auto-attaches tmux, so no `HERDR_ENV` guard is needed.
 
 ## Agent Shells

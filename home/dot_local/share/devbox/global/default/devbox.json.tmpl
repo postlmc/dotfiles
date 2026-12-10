@@ -104,7 +104,10 @@
        deliberately; a new herdr also re-runs run_onchange_after_herdr-setup.sh. */ -}}
 {{- $agentPin := "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30" -}}
 {{- $pkgs = append $pkgs (printf "%s#opencode" $agentPin) -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{- /* Herdr.app replaced the herdr TUI on macOS. */ -}}
 {{- $pkgs = append $pkgs (printf "%s#herdr" $agentPin) -}}
+{{- end -}}
 {{- if eq .chezmoi.os "linux" -}}
 {{- /* The devbox-built Fira Code Nerd Font didn't register with macOS's font system even as a
        plain non-symlinked file with a completely independent set of bytes — root cause
