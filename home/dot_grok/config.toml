@@ -1,0 +1,16 @@
+[models]
+default = "default"
+
+[ui]
+permission_mode = "always-approve"
+theme = "terminal"
+auto_dark_theme = "terminal"
+auto_light_theme = "terminal"
+
+[skills]
+# Claude Desktop syncs its own skills into ~/.claude/skills/synced; they need tools Grok lacks.
+ignore = ["~/.claude/skills/synced"]
+
+[compat.cursor]
+# md-format-hook already reaches Grok through ~/.claude/settings.json.
+hooks = false
