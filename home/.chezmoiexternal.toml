@@ -1,0 +1,18 @@
+# Third-party agent skills, each pinned to a reviewed upstream commit or release and its checksum.
+# To update one, review the new version, then change the URL and the checksum together.
+# Copilot CLI, Grok Build and OpenCode read ~/.agents/skills directly; Claude Code reaches each
+# skill through a symlink in home/dot_claude/skills/.
+
+# MIT, https://github.com/blader/humanizer
+[".agents/skills/humanizer/SKILL.md"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/blader/humanizer/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md"
+    checksum.sha256 = "3013910ef5433dab12f0d2b86d9cf9e3421a253ef986518a68ef07aa29629bdc"
+
+# Apache-2.0, https://github.com/tt-a1i/archify. exact removes files a release drops.
+[".agents/skills/archify"]
+    type = "archive"
+    url = "https://github.com/tt-a1i/archify/releases/download/v3.3.5/archify.zip"
+    checksum.sha256 = "9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+    stripComponents = 1
+    exact = true

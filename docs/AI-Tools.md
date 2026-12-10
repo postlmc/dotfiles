@@ -7,14 +7,21 @@ setup requires. [AGENTS.md](../AGENTS.md) holds the maintenance rules; this is t
 
 Rules, the `git-commit` command, and skills have one source each:
 
-| Content  | Source                      | Delivered by                                     |
-|----------|-----------------------------|--------------------------------------------------|
-| Rules    | `.rulesync/rules/*.md`      | rulesync, from `run_onchange_rulesync-generate`  |
-| Commands | `.rulesync/commands/*.md`   | rulesync, from `run_onchange_rulesync-generate`  |
-| Skills   | `home/dot_claude/skills/*/` | chezmoi for Claude Code; rulesync for the others |
+| Content            | Source                       | Delivered by                                                |
+|--------------------|------------------------------|-------------------------------------------------------------|
+| Rules              | `.rulesync/rules/*.md`       | rulesync, from `run_onchange_rulesync-generate`             |
+| Commands           | `.rulesync/commands/*.md`    | rulesync, from `run_onchange_rulesync-generate`             |
+| Skills             | `home/dot_claude/skills/*/`  | chezmoi for Claude Code; rulesync for the others            |
+| Third-party skills | `home/.chezmoiexternal.toml` | chezmoi into `~/.agents/skills/`; a symlink for Claude Code |
 
 `.rulesync/rules/AGENTS.md` is the root rule (`root: true`). Each tool receives it under its own
 root file name. `.rulesync/skills/*/` are symlinks back to `home/dot_claude/skills/*/`.
+
+Third-party skills are not copied into this repo. `home/.chezmoiexternal.toml` downloads each one
+from upstream into `~/.agents/skills/<name>/`, pinned to a commit or release and a checksum, so an
+upstream change reaches no host until the pin moves. Copilot CLI, Grok Build and OpenCode read
+`~/.agents/skills/` directly, and `home/dot_claude/skills/symlink_<name>` points Claude Code at the
+same directory.
 
 The rulesync script reruns on any `chezmoi apply` where a file under `.rulesync/` or
 `home/dot_claude/skills/` changed. Never edit generated files; edit the source and apply.
