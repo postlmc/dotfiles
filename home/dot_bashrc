@@ -102,6 +102,14 @@ if [[ -z "${ACTIVE_AGENT}" ]]; then
         eval "$(starship init bash)"
     fi
 
+    # pay-respects: `f` corrects the last command, Ctrl-X Ctrl-X the line being typed. After
+    # `set -o vi`, which would drop its key binding. AI suggestions stay off: they send the command
+    # to a third-party service.
+    if command -v pay-respects &>/dev/null; then
+        export _PR_AI_DISABLE=1
+        eval "$(pay-respects bash)"
+    fi
+
 else
     # This is an agent shell so load a minimal configuration
     export HISTFILE=/dev/null
