@@ -108,6 +108,14 @@
 {{- /* Herdr.app replaced the herdr TUI on macOS. */ -}}
 {{- $pkgs = append $pkgs (printf "%s#herdr" $agentPin) -}}
 {{- end -}}
+{{- /* devbox's package index stops at openspec 1.13.2, so OpenSpec 2.x comes from its own
+       nixpkgs-unstable pin, checked to be on cache.nixos.org for aarch64 darwin and
+       aarch64/x86_64 linux. nixpkgs 26.11 dropped x86_64-darwin and throws when evaluated there,
+       so Intel Macs skip it. Move the pin deliberately. */ -}}
+{{- $openspecPin := "github:NixOS/nixpkgs/082643466abda56ec087bdb1279e1e1777d9c5ca" -}}
+{{- if not (and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64")) -}}
+{{- $pkgs = append $pkgs (printf "%s#openspec" $openspecPin) -}}
+{{- end -}}
 {{- if eq .chezmoi.os "linux" -}}
 {{- /* The devbox-built Fira Code Nerd Font didn't register with macOS's font system even as a
        plain non-symlinked file with a completely independent set of bytes — root cause
