@@ -89,7 +89,6 @@ show_always = true
 ssh_only = false
 style = "#8be9fd"
 format = '[$hostname]($style):'
-trim_at = ".internal.gicsm.org"
 disabled = false
 
 # [shlvl]
