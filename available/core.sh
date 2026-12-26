@@ -55,6 +55,8 @@ cdl() {
     fi
 }
 
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
+
 # ISO 8601 is your friend
 
 # Local (server) time
