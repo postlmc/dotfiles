@@ -4,10 +4,25 @@
 # format output for a human, since the presentation belongs in SKILL.md.
 
 set -u
+
+# With paths, run the same check once per path. One bad path must not hide the others.
+if [ "$#" -gt 0 ]; then
+    self="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
+    for path in "$@"; do
+        echo "# === ${path} ==="
+        (cd -- "$path" && bash "$self") || echo "ERROR: could not check ${path}"
+        echo
+    done
+    exit 0
+fi
+
 cd "$(git rev-parse --show-toplevel 2>/dev/null)" 2>/dev/null || {
     echo "ERROR: not inside a git repository"
     exit 1
 }
+
+# An unreachable SSH host must not stall the check, least of all once per repo.
+export GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-$(git config core.sshCommand || echo ssh)} -o ConnectTimeout=10"
 
 fetch_err_file=$(mktemp) || exit 1
 trap 'rm -f "$fetch_err_file"' EXIT

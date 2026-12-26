@@ -3,8 +3,10 @@
 
 Reads stable keys, one per line, from stdin (in the order they should be numbered --
 that's the caller's job, this script never reorders anything). Assigns each a number
-via a state file at .git/repo-status-state.json: a key seen before keeps its number, a
-new key gets the next unused one. Numbers are never reused, so a retired item's number
+via a state file: .git/repo-status-state.json in a git repo, or a per-folder file under
+$XDG_STATE_HOME/repo-status (default ~/.local/state) when the working directory isn't in
+one, so nothing lands in a folder that may be synced. A key seen before keeps its number,
+a new key gets the next unused one. Numbers are never reused, so a retired item's number
 stays retired rather than being handed to whatever shows up next.
 
 Numbers are per-repo-checkout, not synced anywhere -- a second clone (another host, a
@@ -26,13 +28,16 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 
-def git_dir() -> Path:
-    out = subprocess.run(
-        ["git", "rev-parse", "--git-dir"], capture_output=True, text=True, check=True
-    )
-    return Path(out.stdout.strip())
+def state_file() -> Path:
+    out = subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True)
+    if out.returncode == 0:
+        return Path(out.stdout.strip()) / "repo-status-state.json"
+    base = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "repo-status"
+    base.mkdir(parents=True, exist_ok=True)
+    return base / (quote(str(Path.cwd()), safe="") + ".json")
 
 
 def load_state(path: Path) -> dict:
@@ -50,7 +55,7 @@ def load_state(path: Path) -> dict:
 
 
 def main() -> int:
-    state_path = git_dir() / "repo-status-state.json"
+    state_path = state_file()
     state = load_state(state_path)
 
     keys = [line.rstrip("\n") for line in sys.stdin if line.strip()]
