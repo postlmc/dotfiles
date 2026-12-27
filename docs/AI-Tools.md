@@ -39,9 +39,9 @@ The rulesync script reruns on any `chezmoi apply` where a file under `.rulesync/
 | `~/.claude/statusline-command.sh`  | `home/dot_claude/executable_statusline-command.sh`   | Status line script                                                     |
 
 The settings script only edits the keys it owns. The rtk `PreToolUse` hook is added when `rtk` is on
-`PATH` and removed when it is not. The md-format `PostToolUse` hook (see
-[Markdown Formatting](#markdown-formatting)) is always present. Both are rebuilt idempotently, so
-other hooks in the file survive every apply.
+`PATH` and removed when it is not. The md-format `PostToolUse` hook (see [Markdown
+Formatting](#markdown-formatting)) is always present. Both are rebuilt idempotently, so other hooks
+in the file survive every apply.
 
 ## GitHub Copilot
 
@@ -75,10 +75,10 @@ Cursor also reads these natively, with no copies needed:
 - **Agents**: `~/.claude/agents/`.
 - **Project instructions**: `AGENTS.md` in a project root.
 
-Cursor's global **User Rules** live in a SQLite database
-(`~/Library/Application Support/Cursor/User/globalStorage/state.vscdb`, key
-`aicontext.personalContext`), not a file chezmoi can manage. Set them once under **Cursor Settings →
-Rules** by pasting `~/.claude/rules/general-behavior.md`.
+Cursor's global **User Rules** live in a SQLite database (`~/Library/Application
+Support/Cursor/User/globalStorage/state.vscdb`, key `aicontext.personalContext`), not a file chezmoi
+can manage. Set them once under **Cursor Settings → Rules** by pasting
+`~/.claude/rules/general-behavior.md`.
 
 ## OpenCode
 
@@ -165,19 +165,19 @@ emoji, not pasting whole files.
 
 Three scripts in `home/dot_local/bin/` deploy to `~/.local/bin/`:
 
-- **`md-format [--check] FILE...`** reflows prose to 100 columns, then runs `align-tables`. It
-  leaves frontmatter, code, tables, headings, blockquotes, and reference-link definitions alone,
-  keeps hard line breaks, and keeps links and code spans whole when they fit on one line. It refuses
-  to write if anything other than whitespace would change. `--check` writes nothing and exits 1 if a
-  file would change.
+- **`md-format [--check] FILE...`** reflows prose to 100 columns, then runs `align-tables`. It wraps
+  the way the Rewrap extension in VS Code does: paragraphs, list items and quotes are filled, and
+  everything else stays as it is. A Markdown parser (`markdown-it-py`, which `uv` installs on first
+  use) finds the paragraphs. Hard line breaks, callout titles and wikilinks stay whole. It refuses
+  to write a file if anything except line breaks would change.
 - **`md-format-hook`** is what every tool calls after an edit. It finds the edited Markdown files in
   the tool's hook payload (including `apply_patch` text), runs `md-format`, then lints with
   `markdownlint-cli2 --config "${HOME}/.markdownlint-cli2.jsonc"`, and returns remaining problems to
   the model. It skips files not modified in the last 60 seconds and anything under
   `~/.claude/projects/`.
 - **`md-precommit`** is a git pre-commit hook that refuses a commit whose staged Markdown isn't
-  formatted or lint-clean. Git hooks aren't versioned, so install it per repo:
-  `ln -s ~/.local/bin/md-precommit .git/hooks/pre-commit`.
+  formatted or lint-clean. Git hooks aren't versioned, so install it per repo: `ln -s
+  ~/.local/bin/md-precommit .git/hooks/pre-commit`.
 
 | Tool        | Hook                                                                                | Lint problems reach the model through          |
 |-------------|-------------------------------------------------------------------------------------|------------------------------------------------|
@@ -217,5 +217,5 @@ it automatically. It is stdlib-only Python invoked through a uv-run shebang.
 4. OpenCode: run `opencode auth login` and choose a provider, then set a default `model` in
    `~/.config/opencode/opencode.jsonc` if wanted. Restart OpenCode to load the plugins.
 5. Restart Claude Code, Cursor, and VS Code so they load the md-format hooks.
-6. In each repo that should refuse unformatted Markdown at commit time, run
-   `ln -s ~/.local/bin/md-precommit .git/hooks/pre-commit`.
+6. In each repo that should refuse unformatted Markdown at commit time, run `ln -s
+   ~/.local/bin/md-precommit .git/hooks/pre-commit`.
