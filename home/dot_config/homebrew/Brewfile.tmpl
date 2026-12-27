@@ -1,5 +1,6 @@
 # Where a package goes, first match wins:
 #   1. This host only (devbox): ~/.config/local/devbox/plugin.json, then `devbox global install`
+#      This host only (Homebrew): ~/.config/local/homebrew/Brewfile, loaded at the end of this file
 #   2. Every host, in nixpkgs: home/dot_local/share/devbox/global/default/devbox.json.tmpl
 #   3. Every host, Mac GUI app, not in nixpkgs, no cached nix binary, or a vendor companion of a
 #      Homebrew package: home/dot_config/homebrew/Brewfile.tmpl
@@ -123,3 +124,7 @@ brew "soapyrtlsdr"
 brew "soapysdr"
 {{- end }}
 {{- end }}
+
+# This host only: packages from a Brewfile outside chezmoi, if there is one
+local_brewfile = "{{ .chezmoi.homeDir }}/.config/local/homebrew/Brewfile"
+instance_eval(File.read(local_brewfile), local_brewfile) if File.exist?(local_brewfile)

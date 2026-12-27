@@ -197,7 +197,6 @@ The hooks are not delivered through rulesync's hooks feature: in global mode it 
 | `home/.chezmoiscripts/run_onchange_rulesync-generate.sh.tmpl` | `.rulesync/` or a skill changes                 | Generates rules, commands, and skills for all targets     |
 | `home/.chezmoiscripts/run_onchange_after_herdr-setup.sh.tmpl` | herdr, OpenCode, `claude`, or `copilot` changes | Installs herdr's agent integrations and skill             |
 | `home/.chezmoiscripts/run_onchange_mklinks.sh.tmpl`           | `enabled/mklinks.sh` changes                    | Rebuilds `enabled/` symlinks for the shell module loader  |
-| `home/run_onchange_after_install-packages.sh.tmpl`            | Brewfile changes                                | Installs Homebrew packages from the Brewfile              |
 | `home/run_onchange_configure-vscode-copilot-terminal.sh.tmpl` | The script changes                              | Writes the Copilot terminal profile into VS Code settings |
 | `home/run_onchange_configure-macos-defaults.sh`               | The script changes                              | Applies macOS system defaults                             |
 | `home/run_once_init-devbox-local.sh.tmpl`                     | First apply only                                | Initializes the devbox local environment                  |

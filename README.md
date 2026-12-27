@@ -179,9 +179,10 @@ gbox-ls     # list installed global devbox packages
 
 Where a package goes, first match wins:
 
-1. **This host only (devbox):** `~/.config/local/devbox/plugin.json`, a local devbox plugin outside
-   chezmoi that `devbox.json` includes. Add the package to its `packages` array and run
-   `devbox global install`.
+1. **This host only:** for devbox, `~/.config/local/devbox/plugin.json`, a local devbox plugin
+   outside chezmoi that `devbox.json` includes. Add the package to its `packages` array and run
+   `devbox global install`. For Homebrew, `~/.config/local/homebrew/Brewfile`, which the shared
+   Brewfile loads. Add the package and run `brew-up`.
 2. **Every host, in nixpkgs:** `home/dot_local/share/devbox/global/default/devbox.json.tmpl`.
 3. **Every host, Mac GUI app, not in nixpkgs, no cached nix binary, or a vendor companion of a
    Homebrew package:** `home/dot_config/homebrew/Brewfile.tmpl`.

@@ -64,14 +64,14 @@ cross-reference with `chezmoi data` to determine if those conditionals are activ
 - devbox packages in `devbox global list` but absent from `devbox.json.tmpl` and from
   `~/.config/local/devbox/plugin.json` → untracked devbox install (it would not survive the next
   `chezmoi apply`)
-- Homebrew formulae in `brew list --formula` but absent from `Brewfile.tmpl` → untracked Homebrew
-  install
-- Homebrew casks in `brew list --cask` but absent from `Brewfile.tmpl` → untracked cask install
+- Homebrew formulae in `brew list --formula` but absent from `Brewfile.tmpl` and from
+  `~/.config/local/homebrew/Brewfile` → untracked Homebrew install
+- Homebrew casks in `brew list --cask` but absent from both files → untracked cask install
 
-The templates are the shared baseline every host gets. A devbox package meant for one host belongs
-in `~/.config/local/devbox/plugin.json`, which is host-local and not in this repo. Homebrew has no
-host-local file, so an untracked Homebrew install may be deliberate. Ask the user which untracked
-installs are meant for this host only before recommending they be added or removed.
+The templates are the shared baseline every host gets. A package meant for one host belongs in
+`~/.config/local/devbox/plugin.json` or `~/.config/local/homebrew/Brewfile`, which are host-local
+and not in this repo. Ask the user which untracked installs are meant for this host only before
+recommending they be added or removed.
 
 Also check that no package is declared in both source files. `chezmoi apply` installs both copies
 and Homebrew's `bin` shadows devbox's. `bin/brew-devbox-overlap` lists Homebrew formulae whose
@@ -113,8 +113,9 @@ For each confirmed fix:
   `home/dot_config/homebrew/Brewfile.tmpl`
 - This host only (devbox): add it to the `packages` array in `~/.config/local/devbox/plugin.json`
   and run `devbox global install`
+- This host only (Homebrew): add it to `~/.config/local/homebrew/Brewfile` and run `brew-up`
 - Removing an undeclared Homebrew install: `brew-prune` lists them, `brew-prune --force` removes
-  them all — confirm first that none are intentionally host-local
+  them all — confirm first that none belong in the host-local Brewfile
 
 After template edits, remind the user to run `pkg-up`; `brew-check` confirms the Brewfile is
 satisfied.

@@ -10,6 +10,8 @@ gbox-up() {
     local _prev_nofile
     _prev_nofile=$(ulimit -n)
     ulimit -n 65536
+    # Nix leaves large temp dirs per install, which fill the RAM-backed /tmp on Linux
+    [[ "$OSTYPE" == linux* ]] && local -x TMPDIR=/var/tmp
     devbox global update \
         && chezmoi apply "${HOME}/.local/share/devbox/global/default/devbox.json" \
         && eval "$(devbox global shellenv --preserve-path-stack -r)" \

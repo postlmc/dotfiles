@@ -130,13 +130,13 @@ is reverted on the next apply.
 A package for one host only goes in that host's `~/.config/local/devbox/plugin.json`, outside
 chezmoi. `devbox.json` includes that directory as a local plugin, and devbox installs the plugin's
 `packages` along with the global list. `run_once_init-devbox-local.sh.tmpl` creates an empty one on
-first apply. Homebrew has no equivalent: a host-only `brew install` sits outside the Brewfile, and
-`brew-prune --force` would remove it.
+first apply. For Homebrew, list it in `~/.config/local/homebrew/Brewfile`. The shared Brewfile loads
+that file when it exists, so `brew-up`, `brew-check` and `brew-prune` all see it.
 
 `pkg-up` (`available/chezmoi.sh`) is the one update command: it pulls the repo with `--ff-only`,
 applies, then runs `brew-up` and `gbox-up` where each exists. `brew-up` runs `brew bundle install`,
-so a new Brewfile entry gets installed without a separate step. It refuses to run unless the repo is
-on `main`, so land or switch off a work branch before running it.
+which is the only step that installs Brewfile entries; `chezmoi apply` only writes the file. It
+refuses to run unless the repo is on `main`, so land or switch off a work branch before running it.
 
 Homebrew drift needs active pruning: `brew bundle` only ever *adds*, so deleting a Brewfile line
 never uninstalls anything. `brew-prune` shows what is installed but undeclared (`--force` to
