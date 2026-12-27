@@ -21,7 +21,8 @@ elif [[ "$OSTYPE" == linux* ]]; then
 fi
 
 # direnv
-command -v direnv &>/dev/null && eval "$(direnv hook bash)"
+# On Linux the hook names a /nix/store path, which breaks open shells after a garbage collection
+command -v direnv &>/dev/null && eval "$(direnv hook bash | sed "s|/nix/store/[^']*/bin/direnv|direnv|")"
 
 # Source all enabled modules (aliases, env vars, functions only)
 CHEZMOI_SOURCE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/chezmoi"

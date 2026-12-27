@@ -27,7 +27,8 @@ if [[ -n "${GHOSTTY_QUICK_TERMINAL:-}" ]]; then
 fi
 
 # direnv
-command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
+# On Linux the hook names a /nix/store path, which breaks open shells after a garbage collection
+command -v direnv &>/dev/null && eval "$(direnv hook zsh | sed "s|/nix/store/[^']*/bin/direnv|direnv|")"
 
 if [[ -z "${ACTIVE_AGENT}" ]]; then
     # Completion system — initialized before modules so they can call compdef/complete
