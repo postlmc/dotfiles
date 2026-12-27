@@ -54,17 +54,27 @@ to open:
 - what you would do, and why in one sentence
 - what can't be undone, if anything
 
-Put the recommended choice first and mark it "(Recommended)". The dialog holds four choices, so give
-at most two actions plus:
+Put the recommended choice first and mark it "(Recommended)". Give at most two actions plus:
 
 - **Skip:** don't do it, and close the item.
 - **Defer:** leave it open for later.
+- **Back:** from the second question on, ask the previous question again. The new answer replaces
+  the old one. Ask again any later question that the new answer changes, and keep the other answers.
 
-If the user types their own answer, act on what it says before the next question. It may change or
+The dialog holds four choices. If that isn't enough, leave out Skip and say in the question that the
+user can type "skip". A typed "back" always works too, also with a number, such as "back to 2".
+
+Carry out nothing during the series, so going back is always safe.
+
+If the user types their own answer, take it into account before the next question. It may change or
 settle later items. If it is a question, answer it, then ask the item again.
 
-If the user presses Esc or says stop, end the series. Items not answered stay open, and the answers
-already given still count.
+After the last question, ask one review question that lists every item with its answer. Give two
+choices: **Carry out**, and **Change an answer**, which asks for the item number, asks that question
+again and then shows the review again. Leave the review out if there was only one question.
+
+If the user presses Esc or says stop, end the series without the review. Items not answered stay
+open, and the answers already given still count.
 
 ## Step 4: Record
 
