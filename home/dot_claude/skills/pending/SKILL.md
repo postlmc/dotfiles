@@ -17,6 +17,10 @@ Collect every open item from:
 - Questions already put to the user in this session that have no answer yet.
 - Work held for an approval, including uncommitted and unpushed changes of your own.
 
+Ask only for the agent this session runs as. Leave out items that another agent owns, such as a row
+with that agent in an owner column or an item with its `@name`: that agent asks about them in its
+own series.
+
 Leave out items the user parked, unless what they wait for has happened. Leave out items recorded as
 deliberate, and items already settled in the Current section of `DECISIONS.md`.
 
