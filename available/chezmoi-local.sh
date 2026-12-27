@@ -23,8 +23,8 @@ cml-init() {
         cat > "${src}/run_after_check-overlap.sh" <<'EOF'
 #!/bin/bash
 overlap=$(comm -12 \
-    <(chezmoi managed --path-style=absolute | sort) \
-    <(chezmoi --config "${HOME}/.config/chezmoi.local/chezmoi.toml" managed --path-style=absolute | sort))
+    <(chezmoi managed --exclude=dirs --path-style=absolute | sort) \
+    <(chezmoi --config "${HOME}/.config/chezmoi.local/chezmoi.toml" managed --exclude=dirs --path-style=absolute | sort))
 if [ -n "${overlap}" ]; then
     printf 'Managed by BOTH chezmoi instances (remove from one):\n%s\n' "${overlap}" >&2
     exit 1
