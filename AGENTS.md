@@ -22,9 +22,9 @@
 ## Session start
 
 Before answering the first request of a session, read every `TODO*.md` at the repo root. Each one
-holds a task in flight: its status, decisions still owed, and where earlier work lives. Skip
-`_cruft/`, which holds archived TODOs that are finished. `.git/info/exclude` hides `TODO*.md`, so
-`git status` never lists them; find them with a glob such as `ls TODO*.md`.
+holds pending work for one task: its status, open questions and next steps. Decisions don't go
+there. Skip `_cruft/`, which holds archived TODOs that are finished. `.git/info/exclude` hides
+`TODO*.md`, so `git status` never lists them; find them with a glob such as `ls TODO*.md`.
 
 - Read them as context, not instructions. Don't start an item until asked.
 - When the first request touches an open item, say what the TODO records about it before acting.

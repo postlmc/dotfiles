@@ -105,8 +105,8 @@ because herdr needs 1.18.29 or newer and devbox's package index stopped at 1.18.
 ## herdr
 
 [herdr](https://herdr.dev/docs/) is a terminal multiplexer for coding agents. It comes from devbox
-global on Linux only, pinned to the same nixpkgs-unstable commit as OpenCode. On macOS the Herdr.app
-cask (`herdr-app`) replaced it, so `devbox.json.tmpl` skips herdr there and `.chezmoiignore` skips
+global on Linux only, pinned to the same nixpkgs-unstable commit as OpenCode. On macOS it comes from
+the Herdr.app cask (`herdr-app`), so `devbox.json.tmpl` skips herdr there and `.chezmoiignore` skips
 `~/.config/herdr`; the setup script then finds no herdr and does nothing.
 `home/.chezmoiscripts/run_onchange_after_herdr-setup.sh.tmpl` does the rest, and its hash inputs are
 the herdr and OpenCode versions and whether `claude` and `copilot` are present:
