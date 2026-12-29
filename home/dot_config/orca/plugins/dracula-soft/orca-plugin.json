@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 2,
+  "id": "dracula-soft",
+  "name": "Dracula Soft",
+  "version": "1.0.0",
+  "description": "Dracula with a softer foreground, white and cyan.",
+  "engines": { "orca": ">=1.4.246" },
+  "execution": "data",
+  "contributes": {
+    "terminalThemes": [
+      { "id": "dracula-soft", "title": "Dracula Soft", "path": "terminal/dracula-soft.json" }
+    ]
+  }
+}
