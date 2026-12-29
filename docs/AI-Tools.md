@@ -102,6 +102,21 @@ because herdr needs 1.18.29 or newer and devbox's package index stopped at 1.18.
   load, so install third-party skills there (or with `--agent opencode`) to keep them visible.
 - **Encrypted rule**: the environment rule reaches Claude Code only.
 
+## Codex
+
+These files are deployed only where `codex` is installed.
+
+| Target                        | Source                                      | Notes                                                    |
+|-------------------------------|---------------------------------------------|----------------------------------------------------------|
+| `~/.codex/AGENTS.md`          | `home/dot_codex/private_AGENTS.md.tmpl`     | `general-behavior` rule plus the encrypted rule          |
+| `~/.codex/config.toml`        | `home/dot_codex/modify_private_config.toml` | Adds missing sandbox and approval keys; the rest survive |
+| `~/.codex/skills/pending/`    | `home/dot_codex/skills/pending/`            | Codex version; the Claude Code one uses its own dialogs  |
+| `~/.codex/skills/repo-status` | `home/dot_claude/skills/repo-status/`       | Symlink to the Claude Code copy                          |
+
+Codex has no path-scoped rules, so its `AGENTS.md` names the Markdown, Python, Terraform and comment
+rules in `~/.claude/rules/` and says when to read each one. rulesync is not used here: its Codex
+output merges every rule into one file that always loads.
+
 ## herdr
 
 [herdr](https://herdr.dev/docs/) is a terminal multiplexer for coding agents. It comes from devbox

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Codex writes its own settings to this file, so only add the keys that are missing. A value already
+# there, such as one set from inside Codex, stays. Top-level keys must come before the first table.
+input=$(cat)
+top=$(printf '%s\n' "$input" | sed '/^[[:space:]]*\[/,$d')
+
+add() {
+    printf '%s\n' "$top" | grep -q "^[[:space:]]*$1[[:space:]]*=" || printf '%s = "%s"\n' "$1" "$2"
+}
+
+add default_permissions ":workspace"
+add approval_policy "on-request"
+add approvals_reviewer "auto_review"
+[ -z "$input" ] || printf '%s\n' "$input"

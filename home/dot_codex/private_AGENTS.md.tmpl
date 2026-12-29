@@ -1,0 +1,16 @@
+{{- $rules := joinPath .chezmoi.sourceDir ".." ".rulesync" "rules" -}}
+{{- $front := "(?s)\\A---\n.*?\n---\n" -}}
+{{ regexReplaceAllLiteral $front (include (joinPath $rules "general-behavior.md")) "" | trim }}
+
+# Rules for specific files
+
+Read the matching rule file before you write or edit one of these. Don't load it otherwise.
+
+- Markdown (`*.md`): `{{ .chezmoi.homeDir }}/.claude/rules/markdown.md`
+- Python (`*.py`, `*.pyi`): `{{ .chezmoi.homeDir }}/.claude/rules/python.md`
+- Terraform (`*.tf`, `*.tfvars`): `{{ .chezmoi.homeDir }}/.claude/rules/terraform.md`
+- Comments in any source code: `{{ .chezmoi.homeDir }}/.claude/rules/better-comments.md`
+{{- if stat (joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt") }}
+
+{{ include "dot_claude/rules/encrypted_environment.md.age" | decrypt | trim }}
+{{- end }}
