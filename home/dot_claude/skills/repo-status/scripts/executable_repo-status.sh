@@ -140,7 +140,10 @@ echo "## stale-branches"
 # upstream was deleted on the remote -- the standard PR-merge-and-delete case) or already
 # merged into the default branch locally. A branch matching neither is active, not stale,
 # and is correctly left off this list entirely -- this is not "every non-default branch."
-merged_list=$(git branch --format='%(refname:short)' --merged "$default_branch")
+# A repo with no commits yet has no default-branch commit to compare against.
+merged_list=""
+git rev-parse --quiet --verify "${default_branch}^{commit}" >/dev/null \
+    && merged_list=$(git branch --format='%(refname:short)' --merged "$default_branch")
 git for-each-ref refs/heads/ --format='%(refname:short)|%(committerdate:iso-strict)|%(upstream:track)' |
     while IFS='|' read -r name date track; do
         [ "$name" = "$default_branch" ] && continue
