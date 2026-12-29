@@ -51,6 +51,7 @@ __pycache__/
 
 # Me-isms
 _cruft*/
+_backups/
 
 # Direnv files
 .direnv

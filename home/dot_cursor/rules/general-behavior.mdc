@@ -26,6 +26,23 @@ the context requires otherwise.
 - When something fails, explain what failed, why if possible, and what to try next
 - Provide testable, specific next steps
 
+## Working files
+
+In repos and folders I own, each file has one purpose. Never mix them. A project's own conventions
+win over these.
+
+- `AGENTS.md`: agent configuration and standing rules only, never pending work
+- `TODO*.md`: pending work
+- `HANDOFF*.md`: transitions between agents or sessions, and where to start next
+- `DECISIONS.md`: the one decision log, declined options included. Date each entry. Follow the
+  Current section; replaced entries move to Superseded at the bottom
+- `drafts/`: work in progress
+- `_cruft/`: things kept out of the way, not backed up
+- `_backups/`: real backups
+
+In each repo, `.git/info/exclude` lists `TODO*.md`, `HANDOFF*.md` and `drafts/`. The global
+gitignore covers `_cruft*/` and `_backups/`.
+
 ## Dead ends and known limitations
 
 When the correct answer is "this cannot be done" or "this is a known bug/limitation":
