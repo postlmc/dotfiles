@@ -49,6 +49,10 @@ prune = true
 [rerere]
 enabled = 1
 
+[hook "secrets"]
+event = pre-commit
+command = ~/.local/bin/secrets-precommit
+
 [filter "lfs"]
 clean = git-lfs clean -- %f
 smudge = git-lfs smudge -- %f

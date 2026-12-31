@@ -65,6 +65,7 @@
     "git-filter-repo@latest"
     "markdownlint-cli2@latest"
     "pre-commit@latest"
+    "gitleaks@latest"
     "buf@latest"
     "rclone@latest"
     "cosign@latest"
@@ -121,6 +122,10 @@
        plain non-symlinked file with a completely independent set of bytes — root cause
        undetermined, see 9306e0f and 30246b2. macOS keeps the Brewfile.tmpl cask instead. */ -}}
 {{- $pkgs = append $pkgs "nerd-fonts.fira-code@latest" -}}
+{{- end -}}
+{{- /* secrets-precommit uses this with gitleaks. The index has no Intel Mac build. */ -}}
+{{- if not (and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "amd64")) -}}
+{{- $pkgs = append $pkgs "trufflehog@latest" -}}
 {{- end -}}
 {{- if dig "development" "rust" false . -}}
 {{- $pkgs = append $pkgs "rustup@latest" -}}
